@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1C2D5A">
+<title>Urutan Scan | SAPX to MILE Converter</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261003-2">
+<link rel="stylesheet" href="/assets/css/scan-order.css?v=20261204-1">
+</head>
+<body class="scan-page">
+<header class="app-header"><div class="header-inner">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.4 12 3l8 4.4v9.2L12 21l-8-4.4V7.4Z M4 7.6 12 12l8-4.4M12 12v9"/></svg></span><span class="brand-copy"><strong>SAPX to MILE Converter</strong><small>Shipment Data Workspace</small></span></a>
+<nav class="header-actions"><a class="scan-back" href="/">← Mode standar</a></nav></div></header>
+<main class="app-main scan-main" id="workspace">
+<section class="scan-hero"><div><span class="eyebrow">WORKFLOW SORTIR KIRIMAN</span><h1>Konversi sesuai urutan scan</h1><p>Upload beberapa Excel dari Clean PosNew. Hasil MILE mengikuti urutan baris asli, tanpa pengurutan abjad atau nominal COD.</p></div><div class="scan-mode"><span>MODE AKTIF</span><strong>Urutan Scan</strong><small>Urutan sumber dipertahankan</small></div></section>
+<nav class="scan-tabs" aria-label="Mode konversi"><a href="/">Konversi standar <small>Abjad / nominal COD</small></a><a href="/scan-order.html" aria-current="page">Urutan Scan <small>Multi Excel · urutan asli</small></a></nav>
+<div class="scan-grid">
+<section class="panel-card panel-card--accent scan-upload" aria-labelledby="uploadHeading"><h2 id="uploadHeading">01 · Upload batch Excel</h2><p>Pilih beberapa file sekaligus atau tambahkan secara bertahap. Maks. 50 MB per file.</p>
+<input type="file" id="scanInput" accept=".xlsx,.xls" multiple hidden>
+<button type="button" id="scanDrop" class="scan-drop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/></svg><strong>Pilih Excel / tarik ke sini</strong><small>XLSX atau XLS · multi-file</small></button>
+<div id="scanFiles" class="scan-files"></div><div class="scan-actions"><button class="button button--ghost" id="scanClear" disabled>Hapus semua</button><a class="scan-help" href="https://clean.posnew.com/" target="_blank" rel="noopener">Buka Clean PosNew ↗</a></div><p class="scan-note">Gunakan ↑ dan ↓ untuk menentukan urutan batch. Setiap file tetap diproses terpisah.</p></section>
+<section class="panel-card scan-overview"><h2>02 · Ringkasan & validasi</h2><div class="scan-metrics"><div><small>File sumber</small><strong id="mFiles">0</strong></div><div><small>COD</small><strong id="mCod">0</strong></div><div><small>NON COD</small><strong id="mNon">0</strong></div><div><small>Output MILE</small><strong id="mOut">0</strong></div></div><p id="scanStatus" role="status" aria-live="polite" class="scan-status">Pilih file Excel untuk memulai.</p><div id="scanIssues"></div><label id="scanAckWrap" class="scan-ack" hidden><input id="scanAck" type="checkbox"> Saya sudah memeriksa peringatan dan memahami baris yang tidak diekspor.</label><button id="scanGenerate" class="button button--primary scan-generate" disabled>Buat file MILE sesuai urutan scan</button></section>
+<section class="panel-card scan-preview"><h2>03 · Preview urutan output</h2><p>Periksa AWB awal dan akhir setiap output. Urutan di bawah sama dengan urutan yang diekspor.</p><label for="scanGroup" class="sr-only">Pilih output untuk preview</label><select id="scanGroup" disabled><option>Belum ada data</option></select><div class="scan-table-wrap"><table><thead><tr><th>No.</th><th>Baris Excel</th><th>AWB</th><th>Penerima</th><th>Nominal COD</th></tr></thead><tbody id="scanRows"><tr><td colspan="5">Belum ada data.</td></tr></tbody></table></div><div class="scan-actions"><button id="scanPrev" class="button button--ghost" disabled>← Sebelumnya</button><span id="scanPage">0 baris</span><button id="scanNext" class="button button--ghost" disabled>Berikutnya →</button></div></section>
+<section class="panel-card scan-results"><h2>04 · Download hasil MILE</h2><p>Nama output memuat nomor dan nama batch asal. COD dan NON COD dipisahkan jika keduanya ada.</p><div id="scanOutputs" class="scan-files"><p class="scan-note">Belum ada hasil konversi.</p></div></section>
+</div>
+<p class="scan-foot">Pemrosesan lokal di browser. Format MILE dan aturan pemetaan sama dengan mode standar. Data tidak digabung atau diurutkan ulang.</p>
+</main>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+<script src="/assets/js/workbook-parser.js?v=20261003-2" defer></script>
+<script src="/assets/js/converters.js?v=20261005-1" defer></script>
+<script src="/assets/js/validation.js?v=20261003-2" defer></script>
+<script src="/assets/js/export.js?v=20261003-1" defer></script>
+<script src="/assets/js/scan-order-core.js?v=20261204-1" defer></script>
+<script src="/assets/js/scan-order-ui.js?v=20261204-1" defer></script>
+</body></html>

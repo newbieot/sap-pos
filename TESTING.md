@@ -168,3 +168,11 @@ After Cloudflare Pages deploys the pull request preview or production branch:
 5. Compare columns, types, constants, sorting, `Sheet1`, widths, and filenames with the expected values.
 6. Confirm direct custom-domain access and the legacy Pages redirect.
 7. Review the browser console and Network panel for errors or unexpected record transmission.
+
+## Scan-order mode (2026-12-04)
+
+Run `npm test` for the original 22 regression tests, static audit, and `tests/scan-order-regression.js`. The new test verifies exact source order for COD and Non-COD, legacy sorting, mapping equality, sequential connote codes, unique output names, mixed sheet grouping and cross-file/sanitized duplicate detection.
+
+Development verification: actual Clean PosNew batch source rows were independently extracted with openpyxl and exercised through the parser, scan-order core, and export adapter: 58 + 93 + 35 + 789 = 975 AWBs matched exactly, with no duplicates. The source contained 56 non-shipment COD rows without AWB (only numbering); these were reported and excluded. A Chromium DOM test using locally injected scripts and a simulated SheetJS adapter also exercised multi-file upload, export row order, batch movement, duplicate blocking, and narrow viewport. No customer rows or test payloads were added to this repository.
+
+The environment could not resolve the SheetJS CDN or navigate to a local test server, so actual binary XLSX serialization using the pinned CDN build and deployment smoke testing were not verified here. Before production use, open `/scan-order.html` on the deployed site, select the two scan batch files, verify the preview and download both workbooks, then compare the `ref_no` columns against the original AWBs. Check the original standard converter still sorts COD by amount and Non-COD by name.

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-04 — Urutan Scan / Multi Excel
+
+- Added a separate scan-order workspace with multi-workbook upload, batch ordering, validation, AWB preview, and individual MILE downloads.
+- Preserves relative source-row order per file, sheet and shipment type; no alphabetical or COD amount sorting in this mode.
+- Detects duplicate AWBs across files and after existing identifier sanitization.
+- Existing parser, conversion, export, CSS, standard application JavaScript and deployment configuration remain unchanged.
+
+
 All notable changes to the SAPX to MILE Converter are documented here.
 
 ## Unreleased — 2026-10-05

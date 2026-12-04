@@ -17,6 +17,12 @@ Live application: <https://sapx.posnew.com/>
 7. Generates a separate COD workbook, Non-COD workbook, or both for each source sheet with eligible records.
 8. Keeps generated files available for repeat download until the workspace is cleared.
 
+## Urutan Scan / Multi Excel
+
+Open **Urutan Scan** in the main navigation, or `/scan-order.html`. This independent mode accepts multiple XLSX/XLS files (50 MB per file), including the batch outputs from Clean PosNew. Files can be added, removed, and moved up or down. For each source file, each detected sheet, and each eligible COD/Non-COD type, the mode generates a separate MILE workbook in the exact relative source-row order. A mixed sheet is split by type, as in the standard converter. NON COD `connote_code` starts at 1 in each output; `ref_no` stays mapped to its source AWB according to the existing sanitization rules.
+
+The preview shows source row numbers and output order. Output names include a batch position and source filename. Cross-file, cross-sheet, and sanitized AWB duplicates block conversion until corrected. Existing parser warnings and excluded rows are shown for review; acknowledge them before proceeding. Files with no eligible shipment records must be removed or corrected. Download each result individually. Processing is local to the browser; refresh clears the session. The existing standard converter, COD amount sort, and Non-COD alphabetical sort are unchanged.
+
 ## Supported source formats
 
 - Excel Workbook (`.xlsx`)

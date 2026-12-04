@@ -4,7 +4,7 @@
   "private": true,
   "description": "Static browser-based SAPX to MILE workbook converter",
   "scripts": {
-    "test": "node tests/run-tests.js && python tests/static-audit.py",
+    "test": "node tests/run-tests.js && python tests/static-audit.py && node tests/scan-order-regression.js",
     "test:browser": "python tests/browser-regression.py"
   },
   "engines": {
