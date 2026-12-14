@@ -26,13 +26,13 @@
   function render() {
     plan=SAPXScanOrder.createPlan(entries,new Date());
     $('mFiles').textContent=entries.length; $('mCod').textContent=plan.groups.filter(g=>g.type==='cod').reduce((n,g)=>n+g.records.length,0); $('mNon').textContent=plan.groups.filter(g=>g.type==='nonCod').reduce((n,g)=>n+g.records.length,0); $('mOut').textContent=plan.groups.length;
-    drop.disabled=busy; input.disabled=busy; $('scanClear').disabled=busy||!entries.length;
+    if (drop) { drop.disabled=busy; input.disabled=busy; $('scanClear').disabled=busy||!entries.length; }
     const files=$('scanFiles'); files.replaceChildren();
     entries.forEach((entry,i)=>{
       const row=el('div',null,'scan-file'), copy=el('div',null,'scan-file-copy'), controls=el('div',null,'scan-file-controls');
       const count=(entry.parsed?.cod?.records.length||0)+(entry.parsed?.nonCod?.records.length||0);
       copy.append(el('strong',`${i+1}. ${entry.name}`),el('small',entry.error||(!entry.parsed?'Membaca Excel…':`${count} kiriman · ${entry.parsed.supportedSheetCount} sheet · ${entry.validation.skippedCount} baris dilewati`)));
-      controls.append(button('↑','Naikkan '+entry.name,()=>{[entries[i-1],entries[i]]=[entries[i],entries[i-1]];reset();},busy||i===0),button('↓','Turunkan '+entry.name,()=>{[entries[i+1],entries[i]]=[entries[i],entries[i+1]];reset();},busy||i===entries.length-1),button('×','Hapus '+entry.name,()=>{entries.splice(i,1);reset();},busy)); row.append(copy,controls); files.append(row);
+      controls.append(button('↑','Naikkan '+entry.name,()=>{[entries[i-1],entries[i]]=[entries[i],entries[i-1]];reset();},busy||i===0),button('↓','Turunkan '+entry.name,()=>{[entries[i+1],entries[i]]=[entries[i],entries[i+1]];reset();},busy||i===entries.length-1),button('×','Hapus '+entry.name,()=>{entries.splice(i,1);reset();},busy)); row.append(copy); if(drop) row.append(controls); files.append(row);
     });
     const issues=$('scanIssues'); issues.replaceChildren();
     entries.forEach(entry=>{
@@ -86,8 +86,21 @@
       $('scanOutputs').scrollIntoView({block:'nearest',behavior:'smooth'});
     } catch(err) {generated.forEach(SAPXExport.revokeFile);clearOutputs();setStatus('Gagal membuat Excel: '+err.message,'is-error');}
   }
+  if (drop) {
   drop.addEventListener('click',()=>input.click()); input.addEventListener('change',()=>addFiles(Array.from(input.files)));
   drop.addEventListener('dragover',e=>{e.preventDefault();if(!busy)drop.classList.add('is-over');}); drop.addEventListener('dragleave',()=>drop.classList.remove('is-over')); drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('is-over');addFiles(Array.from(e.dataTransfer.files));});
-  $('scanClear').addEventListener('click',()=>{entries.length=0;reset();}); ack.addEventListener('change',updateGenerate); select.addEventListener('change',()=>{page=0;renderPreview();}); $('scanPrev').addEventListener('click',()=>{if(page>0){page--;renderPreview();}}); $('scanNext').addEventListener('click',()=>{page++;renderPreview();}); $('scanGenerate').addEventListener('click',generate);
+  $('scanClear').addEventListener('click',()=>{entries.length=0;reset();});
+  } else {
+    SAPXSortir.init(batch => {
+      if (batch) {
+        batch.validation = SAPXValidation.validateWorkbook(batch.parsed);
+        entries.push(batch);
+      } else entries.length = 0;
+      $('mile').hidden = !entries.length;
+      reset();
+      if (batch) $('mile').scrollIntoView({block:'start'});
+    });
+  }
+  ack.addEventListener('change',updateGenerate); select.addEventListener('change',()=>{page=0;renderPreview();}); $('scanPrev').addEventListener('click',()=>{if(page>0){page--;renderPreview();}}); $('scanNext').addEventListener('click',()=>{page++;renderPreview();}); $('scanGenerate').addEventListener('click',generate);
   window.addEventListener('beforeunload',()=>outputs.forEach(SAPXExport.revokeFile)); render();
 })();

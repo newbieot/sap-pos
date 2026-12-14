@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1C2D5A">
+<title>Sortir AWB | SAPX to MILE Converter</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/app.css?v=20261003-2">
+<link rel="stylesheet" href="/assets/css/scan-order.css?v=20261214-1">
+<link rel="stylesheet" href="/assets/css/sortir.css?v=1">
+</head>
+<body class="scan-page sort-page">
+<header class="app-header"><div class="header-inner">
+<a class="brand" href="/"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.4 12 3l8 4.4v9.2L12 21l-8-4.4V7.4Z M4 7.6 12 12l8-4.4M12 12v9"/></svg></span><span class="brand-copy"><strong>SAPX to MILE Converter</strong><small>Shipment Data Workspace</small></span></a>
+<nav class="header-actions"><a class="scan-back" href="/">← Mode standar</a></nav></div></header>
+<main class="app-main scan-main" id="workspace">
+<section class="scan-hero"><div><span class="eyebrow">WORKFLOW SORTIR KIRIMAN</span><h1>Sortir AWB &amp; konversi MILE</h1><p>Pilih Excel SAPX, scan sesuai urutan paket, lalu selesaikan batch untuk membuat file MILE.</p></div></section>
+<nav class="scan-tabs" aria-label="Mode konversi"><a href="/">Konversi standar <small>Abjad / nominal COD</small></a><a href="/scan-order.html">Urutan Scan <small>Multi Excel · urutan asli</small></a><a href="/sortir.html" aria-current="page">Sortir AWB <small>Scan langsung dari Excel</small></a></nav>
+<section class="panel sort-source"><div class="section-heading"><div><p class="section-kicker">01 / Data sumber</p><h2>Upload Excel kiriman</h2><p>Template SAP X POS (.xlsx), COD &amp; NON COD (SPESIAL HANDLING).</p></div><button class="secondary-button" id="reset" disabled>Reset sesi</button></div><div class="source-row"><label class="file-button" for="source">Pilih Excel (.xlsx)</label><input id="source" type="file" accept=".xlsx" class="sr-only"><div class="source-info"><strong id="filename">Belum ada file dipilih</strong><small id="source-detail">Kolom No. AWB terdeteksi otomatis. Sumber tidak ditimpa.</small></div></div><p id="load-status" class="inline-status" role="status"></p></section>
+<section class="sort-stats" aria-label="Statistik sortir"><article><small>Total kiriman</small><strong id="total">0</strong><span>Data sumber</span></article><article><small>Sudah scan</small><strong id="scanned">0</strong><span id="scanned-info">Semua batch</span></article><article><small>Belum scan</small><strong id="remaining">0</strong><span id="remain-info">Belum dipindahkan</span></article><article><small>Batch aktif</small><strong id="active-count">0</strong><span id="active-label">Hasil Scan 1</span></article></section>
+<section class="panel progress-panel"><div class="progress-label"><strong>Progres sortir keseluruhan</strong><strong id="percent">0%</strong></div><progress id="progress" max="100" value="0" aria-label="Progres sortir"></progress><small id="progress-detail">Upload Excel untuk memulai.</small></section>
+<div class="sort-grid"><section class="panel scan-panel"><div class="section-heading"><div><p class="section-kicker">02 / Pemindaian</p><h2 id="batch-title">Hasil Scan 1</h2><p>Scanner USB / Bluetooth dengan akhiran Enter, atau input manual.</p></div><span class="live-dot">Batch aktif</span></div>
+<label for="scan-input" class="field-label">Nomor AWB</label><div class="scan-line"><input id="scan-input" placeholder="Scan barcode di sini…" autocomplete="off" autocapitalize="off" spellcheck="false" disabled><button id="add" class="primary-button" disabled>Tambahkan</button></div>
+<div id="feedback" class="feedback" role="status" aria-live="polite">Upload Excel untuk mengaktifkan pemindaian.</div>
+<details class="bulk"><summary>Tempel banyak AWB sekaligus</summary><label class="field-label" for="bulk-input">Satu AWB per baris</label><textarea id="bulk-input" rows="5" placeholder="Tempel daftar hasil scan…" disabled></textarea><button id="bulk-add" class="secondary-button" disabled>Proses daftar AWB</button></details>
+<div class="scan-actions"><button id="undo" class="secondary-button" disabled>↶ Batalkan scan terakhir</button><button id="finish" class="primary-button" disabled>Selesaikan batch</button></div><p class="hint">AWB duplikat, tidak ditemukan, atau ambigu tidak akan masuk batch. Selesaikan batch untuk mengunci daftar, lalu lanjut scan berikutnya.</p>
+<div class="table-top"><h3>Daftar batch aktif</h3><span id="table-count">0 kiriman</span></div><div class="scan-table-wrap"><table class="scan-table"><thead><tr><th>No.</th><th>AWB / Penerima</th><th>Sheet</th><th>Aksi</th></tr></thead><tbody id="scan-rows"><tr><td colspan="4">Belum ada hasil scan.</td></tr></tbody></table></div></section>
+<aside class="sort-side"><section class="panel export-panel"><div class="section-heading"><div><p class="section-kicker">03 / Output</p><h2>Unduh hasil sortir</h2><p>Unduh data Excel tanpa format asli. Untuk MILE, selesaikan batch lalu periksa hasil di bawah.</p></div></div><div id="batches" class="batch-list"></div><button id="download-remaining" class="success-button full-width" disabled>Unduh Belum di Scan.xlsx</button><p class="hint">File sisa mengecualikan seluruh scan valid, termasuk batch aktif. Simpan hasil sebelum meninggalkan halaman.</p></section>
+<section class="panel"><div class="section-heading"><div><p class="section-kicker">Validasi</p><h2>Log pemindaian</h2></div><button class="text-button" id="clear-log" disabled>Bersihkan log</button></div><div class="log-summary"><span>Duplikat <b id="dup-count">0</b></span><span>Tidak cocok <b id="bad-count">0</b></span></div><ul id="log" class="event-log" aria-label="Riwayat validasi"><li>Belum ada aktivitas.</li></ul></section></aside></div>
+<section class="sort-note"><strong>Privasi &amp; format</strong><p>File diproses dalam memori browser, tanpa upload ke server atau penyimpanan otomatis. Menutup atau memuat ulang halaman akan menghapus sesi. Untuk melanjutkan setelah menutup halaman, unggah file Belum di Scan dan atur nomor awal batch.</p><label for="start-number">Nomor batch awal</label> <input id="start-number" type="number" min="1" max="9999" value="1" aria-describedby="start-hint"><small id="start-hint">Atur sebelum scan pertama.</small></section>
+<div id="mile" hidden>
+<div class="scan-grid">
+<section class="panel-card"><h2>01 · Batch selesai</h2><p>Hanya batch selesai yang masuk ke MILE. Urutan scan dipertahankan per sheet dan jenis kiriman.</p>
+<div id="scanFiles" class="scan-files"></div><a class="scan-help" href="#scan-input">↑ Lanjut scan</a></section>
+<section class="panel-card scan-overview"><h2>02 · Ringkasan & validasi</h2><div class="scan-metrics"><div><small>File sumber</small><strong id="mFiles">0</strong></div><div><small>COD</small><strong id="mCod">0</strong></div><div><small>NON COD</small><strong id="mNon">0</strong></div><div><small>Output MILE</small><strong id="mOut">0</strong></div></div><p id="scanStatus" role="status" aria-live="polite" class="scan-status">Pilih file Excel untuk memulai.</p><div id="scanIssues"></div><label id="scanAckWrap" class="scan-ack" hidden><input id="scanAck" type="checkbox"> Saya sudah memeriksa peringatan dan memahami baris yang tidak diekspor.</label><button id="scanGenerate" class="button button--primary scan-generate" disabled>Buat file MILE sesuai urutan scan</button></section>
+<section class="panel-card scan-preview"><h2>03 · Preview urutan output</h2><p>Periksa AWB awal dan akhir setiap output. Urutan di bawah sama dengan urutan yang diekspor.</p><label for="scanGroup" class="sr-only">Pilih output untuk preview</label><select id="scanGroup" disabled><option>Belum ada data</option></select><div class="scan-table-wrap"><table><thead><tr><th>No.</th><th>Baris Excel</th><th>AWB</th><th>Penerima</th><th>Nominal COD</th></tr></thead><tbody id="scanRows"><tr><td colspan="5">Belum ada data.</td></tr></tbody></table></div><div class="scan-actions"><button id="scanPrev" class="button button--ghost" disabled>← Sebelumnya</button><span id="scanPage">0 baris</span><button id="scanNext" class="button button--ghost" disabled>Berikutnya →</button></div></section>
+<section class="panel-card scan-results"><h2>04 · Download hasil MILE</h2><p>Nama output memuat nomor dan nama batch asal. COD dan NON COD dipisahkan jika keduanya ada.</p><div id="scanOutputs" class="scan-files"><p class="scan-note">Belum ada hasil konversi.</p></div></section>
+</div>
+</div><p class="scan-foot">Pemrosesan lokal di browser. Format MILE dan aturan pemetaan sama dengan mode standar. Data tidak digabung atau diurutkan ulang.</p>
+</main>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+<script src="/assets/js/workbook-parser.js?v=20261003-2" defer></script>
+<script src="/assets/js/converters.js?v=20261005-1" defer></script>
+<script src="/assets/js/validation.js?v=20261003-2" defer></script>
+<script src="/assets/js/export.js?v=20261003-1" defer></script>
+<script src="/assets/js/scan-order-core.js?v=20261214-1" defer></script>
+<script src="/assets/js/sortir.js?v=1" defer></script>
+<script src="/assets/js/scan-order-ui.js?v=20261214-1" defer></script>
+</body></html>
